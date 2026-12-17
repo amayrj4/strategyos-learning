@@ -11,6 +11,8 @@ The original implementation already included seven learning pillars and basic le
 - Added a consistent full-study lesson layout across all seven pillars: objective, teaching, business example, decision framework, key takeaways, reasoning errors, worked application, further sources, structured exercise output, assessment, and completion persistence.
 - Strategic Thinking is now the first pillar expanded with authored numerical and case-based lessons. Its existing lesson titles and completion keys are retained to preserve progress.
 - Financial Intelligence now includes 10 added lessons with real numerical statements, unit economics, forecasting, pricing and capital-allocation cases.
+- Data & Analytics, Consulting Skills, Leadership & Execution and Entrepreneurship & Scaling now include authored numerical and case additions, with explicit decision models and practical exercises.
+- Course expansion is complete at the structure level: the remaining pillars contain authored, numerical, assessment-backed lessons rather than only one-line generated placeholders. Live research and AI remain integration features for a later backend phase.
 
 - Seven curriculum pillars with structured modules and lessons. The first two Business Acumen modules have detailed teaching, company examples, exercises, objectives, and assessments; other content is structured and progressively leveled, but is not yet equally deep.
 - Persisted lesson completion, assessment answers, notes, activity, case drafts/submissions, guesstimate attempts/drafts/bookmarks, and practice scores.

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrategyOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="StrategyOS home">
+      <span class="brand-mark">S</span>
+      <span>Strategy<span>OS</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+      <button class="nav-item" data-view="learning"><span class="nav-icon">▦</span>Learning</button>
+      <button class="nav-item" data-view="cases"><span class="nav-icon">◇</span>Case Lab</button>
+      <button class="nav-item" data-view="guesstimates"><span class="nav-icon">≈</span>Guesstimates</button>
+      <button class="nav-item" data-view="finance"><span class="nav-icon">₹</span>Finance Lab</button>
+      <button class="nav-item" data-view="simulator"><span class="nav-icon">▣</span>UC Simulator</button>
+      <button class="nav-item" data-view="companies"><span class="nav-icon">⌕</span>Companies</button>
+      <button class="nav-item" data-view="skills"><span class="nav-icon">★</span>Skills & Data</button>
+      <button class="nav-item" data-view="mentor"><span class="nav-icon">?</span>Mentor</button>
+      <button class="nav-item" data-view="log"><span class="nav-icon">▤</span>Activity Log</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="progress-ring" id="sidebar-ring"><span id="sidebar-progress">0%</span></div>
+      <div><strong id="sidebar-streak">0 day streak</strong><small>Based on logged sessions</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="section-label">DASHBOARD</p>
+        <h1 id="page-title">Good evening, Strategist.</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="streak"><span>🔥</span><strong id="streak-count">1</strong><small>day streak</small></div>
+        <button class="icon-button" id="theme-toggle" title="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <div id="app" class="view-container"></div>
+  </main>
+
+  <template id="overview-template">
+    <section class="hero-card">
+      <div class="hero-content">
+        <span class="tag">TODAY'S FOCUS</span>
+        <h2>Urban Company<br>Unit Economics</h2>
+        <p>Complete the ₹15 lakh investment allocation challenge and turn assumptions into a 90-day strategy.</p>
+        <button class="primary-button" data-action="continue-case">Start case <span>→</span></button>
+      </div>
+      <div class="hero-metrics">
+        <div><small>GMV</small><strong>₹5.0 Cr</strong></div>
+        <div><small>ORDERS</small><strong>2,000</strong></div>
+        <div><small>CONTRIBUTION</small><strong>₹1.25 Cr</strong></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-icon purple">▦</div><div><small>Learning sessions</small><strong id="stat-sessions">1</strong></div></article>
+      <article class="stat-card"><div class="stat-icon orange">◇</div><div><small>Cases solved</small><strong id="stat-cases">1</strong></div></article>
+      <article class="stat-card"><div class="stat-icon blue">≈</div><div><small>Guesstimates</small><strong id="stat-guesstimates">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon green">★</div><div><small>Average score</small><strong id="stat-score">—</strong></div></article>
+    </section>
+
+    <section class="overview-extra">
+      <article class="panel performance-panel">
+        <div class="panel-header"><div><span class="eyebrow">THIS WEEK</span><h3>Learning time</h3></div><strong id="weekly-hours">0.0 hrs</strong></div>
+        <div id="weekly-chart" class="weekly-chart"></div>
+      </article>
+      <article class="panel curriculum-panel">
+        <div class="panel-header"><div><span class="eyebrow">CURRICULUM</span><h3>Progress by pillar</h3></div><strong id="overall-progress">0%</strong></div>
+        <div id="pillar-list" class="pillar-list"></div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel activity-panel">
+        <div class="panel-header"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Progress log</h3></div></div>
+        <div id="activity-list" class="activity-list"></div>
+      </article>
+    </section>
+  </template>
+
+  <template id="learning-template">
+    <section class="section-heading"><div><span class="tag">7 PILLARS</span><h2>Learning curriculum</h2></div><div class="search-box"><span>⌕</span><input id="pillar-search" placeholder="Search topics"></div></section>
+    <div id="learning-grid" class="learning-grid"></div>
+  </template>
+
+  <template id="cases-template">
+    <section class="section-heading"><div><span class="tag">LIVE BUSINESS LAB</span><h2>Case Lab</h2></div><button class="primary-button" data-action="new-case">+ New analysis</button></section>
+    <div class="case-layout">
+      <aside class="case-menu">
+        <button class="case-menu-item active" data-case="urban"><span>UC</span><div><strong>Urban Company</strong><small>Painting category</small></div></button>
+        <button class="case-menu-item" data-case="zomato"><span>Z</span><div><strong>Zomato</strong><small>Hyperlocal marketplace</small></div></button>
+        <button class="case-menu-item" data-case="zerodha"><span>ZR</span><div><strong>Zerodha</strong><small>Scalable business model</small></div></button>
+      </aside>
+      <article class="case-workspace">
+        <div class="case-title-row"><div><p class="eyebrow">FEATURED CASE</p><h2 id="case-name">Urban Company — Painting</h2></div><span class="status-pill" id="case-status">Not started</span></div>
+        <div class="tabs"><button class="tab active" data-case-tab="brief">Brief</button><button class="tab" data-case-tab="analysis">Analysis</button><button class="tab" data-case-tab="decision">Decision</button></div>
+        <div id="case-content"></div>
+      </article>
+    </div>
+  </template>
+
+  <template id="guesstimates-template">
+    <section class="section-heading"><div><span class="tag">CONSULTING PRACTICE</span><h2>Guesstimate arena</h2></div><div class="guess-actions"><span id="guess-timer">00:00</span><button class="secondary-button" data-action="toggle-timer">Start timer</button><button class="primary-button" data-action="start-guesstimate">New challenge</button></div></section>
+    <div class="guess-filters"><label>Category<select id="guess-category-filter"><option value="">All categories</option></select></label><label>Difficulty<select id="guess-difficulty-filter"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button class="text-button" data-action="toggle-bookmarks-filter">☆ Bookmarks only: off</button></div>
+    <div class="guesstimate-layout">
+      <article class="panel challenge-panel">
+        <div class="guess-meta"><span class="difficulty" id="guess-difficulty">INTERMEDIATE</span><span id="guess-category">Market sizing</span><button class="text-button" data-action="bookmark-guesstimate">☆ Bookmark</button></div>
+        <h3 id="guess-question">How many litres of paint are used for painting homes in Mumbai each month?</h3>
+        <div class="guess-notes"><strong>Approach and working</strong><textarea id="guess-answer" placeholder="State assumptions, units and calculation..."></textarea></div>
+        <label class="field-label">Final numeric estimate<input id="guess-final-answer" type="number" step="any" min="0" placeholder="Enter your final estimate"></label>
+        <button class="primary-button" data-action="submit-guesstimate">Submit answer</button>
+      </article>
+      <article class="panel solution-panel" id="guess-feedback">
+        <p class="eyebrow">COACH FEEDBACK</p>
+        <h3>Make the structure visible.</h3>
+        <p>Begin with population, then annual repaint cycle, then average house size and coverage. State assumptions before the calculation.</p>
+        <button class="text-button" data-action="reveal-guesstimate">Reveal worked solution</button>
+      </article>
+    </div>
+    <section class="guess-history panel" id="guess-history"></section>
+  </template>
+
+  <template id="log-template">
+    <section class="section-heading"><div><span class="tag">CONTINUOUS IMPROVEMENT</span><h2>Activity log</h2></div><button class="primary-button" data-action="add-log">+ Log session</button></section>
+    <div id="log-list" class="log-list"></div>
+  </template>
+
+  <template id="finance-template">
+    <section class="section-heading"><div><span class="tag">DECISION TOOLS</span><h2>Financial Intelligence Lab</h2></div></section>
+    <section class="finance-layout">
+      <article class="panel finance-controls">
+        <label class="field-label">Calculator<select id="calculator-select"></select></label>
+        <div id="calculator-fields"></div>
+        <div class="finance-actions"><button class="primary-button" data-action="save-scenario">Save scenario</button><button class="secondary-button" data-action="reset-calculator">Reset</button></div>
+      </article>
+      <article class="panel finance-result" aria-live="polite">
+        <p class="eyebrow">RESULT</p><h3 id="calculator-result">Enter values to calculate.</h3>
+        <p id="calculator-formula"></p><p id="calculator-explanation"></p>
+        <div id="saved-scenarios"></div>
+      </article>
+    </section>
+  </template>
+
+  <template id="simulator-template">
+    <section class="section-heading"><div><span class="tag">HYPOTHETICAL BUSINESS DATA</span><h2>Urban Company · Painting Simulator</h2></div><button class="primary-button" data-action="save-uc-scenario">Save scenario</button></section>
+    <div class="simulator-layout">
+      <article class="panel simulator-inputs">
+        <p>Change assumptions to compare demand growth with conversion improvement. Values remain local to this browser.</p>
+        <label>Monthly leads<input type="number" min="0" id="sim-leads" value="10000"></label>
+        <label>Lead-to-hiring conversion (%)<input type="number" min="0" max="100" step="0.1" id="sim-conversion" value="20"></label>
+        <label>Average order value (₹)<input type="number" min="0" id="sim-aov" value="25000"></label>
+        <label>Professional payout (%)<input type="number" min="0" max="100" step="0.1" id="sim-payout" value="65"></label>
+        <label>Other variable costs (%)<input type="number" min="0" max="100" step="0.1" id="sim-variable" value="10"></label>
+        <label>Monthly fixed costs (₹)<input type="number" min="0" id="sim-fixed" value="1500000"></label>
+        <label>Incremental monthly acquisition spend (₹)<input type="number" min="0" id="sim-spend" value="0"></label>
+      </article>
+      <article class="panel simulator-results">
+        <p class="eyebrow">LIVE UNIT ECONOMICS</p>
+        <div class="sim-metrics" id="sim-results"></div>
+        <h3>Growth strategy comparison</h3>
+        <div id="sim-comparison"></div>
+      </article>
+    </div>
+  </template>
+
+  <template id="companies-template">
+    <section class="section-heading"><div><span class="tag">COMPANY INTELLIGENCE</span><h2>Business dissection library</h2></div><div class="search-box"><span>⌕</span><input id="company-search" placeholder="Search companies"></div></section>
+    <p class="source-note">Company facts should be verified against linked official sources. Strategic observations below are learning analysis, not company disclosures.</p>
+    <div id="company-grid" class="company-grid"></div>
+  </template>
+
+  <template id="skills-template">
+    <section class="section-heading"><div><span class="tag">MEASURED FROM ACTIVITY</span><h2>Skills & data</h2></div></section>
+    <section class="data-actions panel">
+      <div><h3>Protect and move your progress</h3><p>Export a local JSON backup or import one. Import merges records and never clears existing browser data.</p></div>
+      <div><button class="primary-button" data-action="export-data">Export backup</button><button class="secondary-button" data-action="import-data">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
+    </section>
+    <section id="skill-summary" class="skill-summary"></section>
+    <section class="weekly-review panel"><p class="eyebrow">WEEKLY REVIEW</p><h3>This week at a glance</h3><div id="weekly-review-content"></div></section>
+  </template>
+
+  <template id="mentor-template">
+    <section class="section-heading"><div><span class="tag">OFFLINE LEARNING SUPPORT</span><h2>Strategy mentor</h2></div></section>
+    <article class="panel mentor-panel">
+      <div class="mentor-status"><strong>Offline curriculum search</strong><span>AI provider not configured</span></div>
+      <p>This mode searches the lessons you already have and gives a follow-up thinking prompt. It is not a generative AI response. A secure backend endpoint is required to enable an AI provider; never put API keys in this page.</p>
+      <label class="field-label">Ask about a concept, company or business problem<textarea id="mentor-question" placeholder="For example: How should I compare lead growth with conversion improvement?"></textarea></label>
+      <button class="primary-button" data-action="ask-mentor">Search curriculum</button>
+      <div id="mentor-response" aria-live="polite"></div>
+    </article>
+  </template>
+
+  <dialog id="session-dialog">
+    <form id="session-form">
+      <div class="dialog-header"><h3>Log a learning session</h3><button type="button" class="icon-button" data-action="close-dialog">×</button></div>
+      <label>Topic<input name="topic" required placeholder="e.g. Contribution margin"></label>
+      <label>Assignment<textarea name="assignment" required placeholder="What did you work on?"></textarea></label>
+      <div class="form-grid"><label>Time (minutes)<input name="minutes" type="number" min="1" value="30"></label><label>Score (out of 10)<input name="score" type="number" min="0" max="10" step="0.5"></label></div>
+      <label>Key lesson<textarea name="lesson" placeholder="What will you apply next?"></textarea></label>
+      <button class="primary-button" type="submit">Save session</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

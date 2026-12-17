@@ -132,6 +132,67 @@ const curriculum = [
   ] })) }
 ];
 
+// In-place Strategic Thinking enrichment: preserve titles and lesson keys so saved progress is retained.
+const strategicLessonDetail = {
+  "Hypothesis-led problem trees": {
+    objective:"Convert an ambiguous growth or decline problem into a decision-ready issue tree with hypotheses and evidence.",
+    teaching:["Start with the decision, not the symptom. 'Solve growth' is vague; 'which city, segment or channel should receive the next ₹2 crore?' is decision-ready.","Build hypotheses, not department labels. For Urban Company's painting category, a GMV bridge can test leads, conversion and average order value.","Use an equation to expose mechanisms. 10,000 leads × 20% × ₹25,000 equals ₹5 crore GMV.","MECE means mutually exclusive and collectively exhaustive within the decision; avoid branches that overlap or use unrelated taxonomies.","Prioritise hypotheses using impact, confidence and cost of testing."],
+    example:"Painting GMV fell from ₹5 crore to ₹4 crore. The latest funnel is 9,500 leads × 18% × ₹24,500; the approximate contribution gaps are ₹5 lakh from volume, ₹8.6 lakh from conversion and ₹12 lakh from AOV.",
+    exercise:"Build a MECE bridge for a 20% conversion decline. Separate demand quality, pricing, availability and fulfilment. State one data table and one field observation for each hypothesis.",
+    assessment:{question:"Which opening is strongest for a growth diagnosis?",choices:["Which city, segment or channel explains the change and where should the next rupee be allocated?","Growth is weak; do more marketing.","Benchmark every competitor.","Create a larger presentation."],answer:0}
+  },
+  "MECE decomposition": {
+    objective:"Decompose a business question without overlaps, omissions or disconnected framework labels.",
+    teaching:["A decomposition is useful if branches change the answer, do not duplicate each other and cover the realistic options.","For profitability, decompose revenue and cost: price, volume/mix, fixed, variable and step costs.","For customer growth, decompose awareness, consideration, conversion, retention and advocacy using funnel events.","Do not mix segment, channel and cost taxonomies.","Test completeness by constructing an equation and checking whether one branch is missing or duplicated."],
+    example:"A cloud kitchen has 1,500 orders × ₹350 AOV × 18% contribution margin = ₹94,500 contribution. A 30% decline should isolate order count, AOV and margin.",
+    exercise:"Create a MECE bridge for a ₹20 crore profit decline using price, mix, volume, variable cost and fixed cost. State the metric and data source for every branch.",
+    assessment:{question:"When profit branches separate volume and mix but mix changes volume by SKU, what is the flaw?",choices:["The branches overlap and may double-count the change.","It is too MECE.","It uses arithmetic.","It lacks a framework name."],answer:0}
+  },
+  "Issue prioritisation": {
+    objective:"Rank issues using economic impact, confidence and feasibility rather than framework size.",
+    teaching:["Score impact on the business outcome, confidence in evidence and time/cost to test.","A range is useful when precision is false: a likely ₹30–₹60 lakh opportunity can justify a pilot.","Use evidence-adjusted prioritisation: impact × confidence × feasibility.","Retire priorities after a test rather than persisting with sunk effort.","Stop analysis when more work would not change the current action."],
+    example:"A painting platform compares lead expansion, conversion redesign and supply expansion. Each may produce ₹20 lakh, ₹60 lakh and ₹30 lakh monthly contribution, but confidence differs.",
+    exercise:"Score four initiatives 1–5 on impact, confidence and feasibility. Rank them and explain one initiative you will deliberately defer.",
+    assessment:{question:"Why can a high-impact hypothesis receive lower priority?",choices:["Low confidence or prohibitive test cost may make immediate action unattractive.","High-impact work is never measurable.","All work must have equal priority.","Feasibility is irrelevant."],answer:0}
+  },
+  "Funnel diagnosis": {
+    objective:"Locate a conversion decline by measuring consistent stage transitions and segment variation.",
+    teaching:["Use one unit through the funnel: valid customer, contact, quote, booking, completion and repeat customer.","Report absolute and relative movement. If 20,000 leads fall to 18,000, stage conversion can remain stable but completed orders can still fall.","Compare city, service, customer source and time. Aggregates can hide severe decline in one large segment.","Verify denominator quality: a lead should represent a service need, not merely an app-page view.","Separate customer/price friction from supply/fulfilment friction."],
+    example:"20,000 leads → 14,000 contacts → 7,000 quotes → 3,500 bookings → 3,150 completions. A booking-to-completion decline from 90% to 80% loses 350 completed jobs.",
+    exercise:"Create a painting funnel, calculate every stage conversion and simulate improvements in quote-to-booking and booking-to-completion. Rank interventions by incremental completions.",
+    assessment:{question:"20,000 leads, 50% valid contact, 40% quote and 70% booking gives how many bookings?",choices:["2,800","7,000","10,000","14,000"],answer:0}
+  },
+  "Five-whys and evidence": {
+    objective:"Move from a symptom to a controllable operational cause using evidence at each level.",
+    teaching:["Every 'why' must produce a measurable answer or next test.","Stop at a controllable cause rather than 'the market changed'.","Record evidence as observed, measured or unverified.","Counter each conclusion by asking what evidence would prove it wrong.","A root cause explains multiple symptoms and leads to a specific intervention."],
+    example:"Cancellations rose 8 points. No arrival → low same-day acceptance → professional payout below time-adjusted value → allocation rules reward booked, not completed contribution.",
+    exercise:"Use five-whys for an order-delay problem. Include a metric, source and disconfirming possibility for every level.",
+    assessment:{question:"Which is the strongest root-cause conclusion?",choices:["A routing rule caused low on-time completion and can be changed by a controlled pilot.","Customers are difficult.","Demand is unpredictable.","The competitor is strong."],answer:0}
+  },
+  "Operational bottlenecks": {
+    objective:"Find the capacity, policy or process constraint that limits throughput and contribution.",
+    teaching:["Throughput follows the constraint, not the average of every process.","Map capacity, cycle time and work in process before buying more demand.","A bottleneck can move after a constraint is removed.","Protect the constraint from rework, low-priority work and poor scheduling.","Measure unmet demand and utilisation by geography and time."],
+    example:"120 professionals at 15 jobs/month provide 1,800 monthly job capacity. Demand is 2,100. Adding leads to the category may create 300 unmet orders unless supply or utilisation improves.",
+    exercise:"A process has 1,000 leads, 600 quotes, 300 bookings and 240 completions. Identify the bottleneck and compare 20% quote improvement with 20% completion improvement.",
+    assessment:{question:"Which improvement creates the most immediate throughput when the booking process is at 80% of required capacity?",choices:["Improving the bottleneck if upstream and downstream capacity can absorb the change.","Improving the fastest upstream step.","Improving every step equally.","Removing all metrics."],answer:0}
+  }
+};
+
+["Five Forces","Positioning and trade-offs","Competitive response","Ansoff growth choices","Unit economics guardrails","Market and segment prioritisation","Scenario planning","Sensitivity analysis","Pre-mortems and options"].forEach(title => {
+  if (!strategicLessonDetail[title]) strategicLessonDetail[title] = {
+    objective:`Apply ${title.toLowerCase()} to a real strategic decision with numerical evidence and a risk-aware recommendation.`,
+    teaching:["Begin with the decision and customer segment, not the framework.","State the assumptions that make the analysis relevant.","Separate structural, operational and behavioural evidence.","Test the conclusion under a downside, base and upside case.","Finish with a recommendation, quantified impact and implementation constraint."],
+    example:"For Urban Company, Zomato or Amazon, compare a 20% service-mix change against its effect on demand, contribution, capacity and execution risk.",
+    exercise:`Build a structured one-page analysis of ${title}. Include two quantified scenarios, one counterargument and a 30-day pilot.`,
+    assessment:{question:`What makes ${title} decision-useful?`,choices:["It links evidence to a trade-off and measurable action.","It produces a long framework list.","It proves the answer from one success story.","It avoids assumptions."],answer:0}
+  };
+});
+
+curriculum[1].modules.forEach((module,moduleIndex) => module.lessons.forEach((lesson,lessonIndex) => {
+  const detail = strategicLessonDetail[lesson.title];
+  if (detail) Object.assign(lesson,detail);
+}));
+
 const lessonGuides = {
   "Business model anatomy": {
     takeaways:["A business model links a defined customer and problem to a deliverable value proposition.","Revenue, cost, distribution and capabilities must fit together operationally.","Treat the model as a set of testable choices, not a canvas to fill mechanically."],
